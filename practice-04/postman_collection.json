@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Обмен сообщениями",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "producer",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "consumer",
+      "value": "http://localhost:8001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Отправка в orders",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{producer}}/orders/",
+          "host": [
+            "{{producer}}"
+          ],
+          "path": [
+            "orders",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": 1,\n  \"user_id\": 100,\n  \"product\": \"Laptop\",\n  \"quantity\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().status).to.eql(\"success\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чтение orders",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{consumer}}/orders/",
+          "host": [
+            "{{consumer}}"
+          ],
+          "path": [
+            "orders",
+            ""
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "setTimeout(() => {}, 1600);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().orders).to.deep.include({\"order_id\": 1, \"user_id\": 100, \"product\": \"Laptop\", \"quantity\": 1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отправка в notifications",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{producer}}/notify/",
+          "host": [
+            "{{producer}}"
+          ],
+          "path": [
+            "notify",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 100,\n  \"message\": \"Your order has been processed\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().status).to.eql(\"success\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чтение notifications",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{consumer}}/notifications/",
+          "host": [
+            "{{consumer}}"
+          ],
+          "path": [
+            "notifications",
+            ""
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "setTimeout(() => {}, 1600);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().notifications).to.deep.include({\"user_id\": 100, \"message\": \"Your order has been processed\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отправка в errors",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{producer}}/errors/",
+          "host": [
+            "{{producer}}"
+          ],
+          "path": [
+            "errors",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"service\": \"payment\",\n  \"message\": \"Timeout\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().status).to.eql(\"success\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чтение errors",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{consumer}}/errors/",
+          "host": [
+            "{{consumer}}"
+          ],
+          "path": [
+            "errors",
+            ""
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "setTimeout(() => {}, 1600);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().errors).to.deep.include({\"service\": \"payment\", \"message\": \"Timeout\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

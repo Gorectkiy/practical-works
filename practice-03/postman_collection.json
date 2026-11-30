@@ -1,0 +1,615 @@
+{
+  "info": {
+    "name": "User Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Регистрация",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/signup",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "signup"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student-{{run}}@example.com\",\n  \"password\": \"practice-{{run}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"run\", Date.now().toString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student-{{run}}@example.com\",\n  \"password\": \"practice-{{run}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверка состояния",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/health",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().status).to.eql(\"healthy\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Создание пользователя",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/users/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"age\": 25\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.collectionVariables.set(\"uid\", pm.response.json().id);",
+              "pm.expect(pm.response.json().name).to.eql(\"John Doe\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Повтор email",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/users/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"age\": 25\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().map(u => u.email)).to.include(\"john@example.com\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чтение по ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().age).to.eql(25);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Возраст больше 24",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/?min_age=24",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ],
+          "query": [
+            {
+              "key": "min_age",
+              "value": "24"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().map(u => u.email)).to.include(\"john@example.com\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Граница 25 лет",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/?min_age=25",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ],
+          "query": [
+            {
+              "key": "min_age",
+              "value": "25"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().map(u => u.email)).not.to.include(\"john@example.com\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Посты пользователя",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}/posts",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}",
+            "posts"
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "pm.response.json().forEach(p => pm.expect(p.userId).to.eql(pm.collectionVariables.get(\"uid\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Изменение без токена",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"age\": 25\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Обновление",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Updated\",\n  \"email\": \"john.updated@example.com\",\n  \"age\": 30\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => {",
+              "pm.expect(pm.response.json().age).to.eql(30);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удаление без токена",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удаление",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Повторное удаление",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверка чтения после удаления",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/users/{{uid}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            "{{uid}}"
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверка уведомления",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/users/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "users",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Anna\",\n  \"email\": \"anna-{{run}}@example.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
