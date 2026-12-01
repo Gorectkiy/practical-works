@@ -11,8 +11,8 @@
 
 ## Лабораторные работы
 
-- [№ 1. Архитектура EduCloud](lab-01/README.md)
-- [№ 2. Статический анализ безопасности](lab-02/README.md)
-- [№ 3. Защита микросервисов](lab-03/README.md)
-- [№ 4. Логирование и мониторинг](lab-04/README.md)
-- [№ 5. Обследование безопасности Kubernetes](lab-05/README.md)
+- [№ 1. Архитектура облачных, распределенных, микросервисных и гибридных ИС](lab-01/README.md)
+- [№ 2. SAST (Static Application Security Testing)](lab-02/README.md)
+- [№ 4. Защита микросервисов (JWT-аутентификация и авторизация)](lab-04/README.md)
+- [№ 5. Обследование и логирование облачных систем (FastAPI + Prometheus + Grafana в Kubernetes)](lab-05/README.md)
+- [№ 6. Пентест облачных систем (Kubernetes + FastAPI + Prometheus + Grafana)](lab-06/README.md)
