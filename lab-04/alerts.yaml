@@ -1,0 +1,9 @@
+groups:
+  - name: application
+    rules:
+      - alert: FrequentErrors
+        expr: sum(count_over_time({app="fastapi-app"} | json | level="ERROR" [1m])) > 5
+        labels:
+          severity: warning
+        annotations:
+          summary: Более пяти ошибок за минуту
