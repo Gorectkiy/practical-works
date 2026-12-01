@@ -1,0 +1,8 @@
+blinker 1.9.0  нет записей
+click 8.5.1  нет записей
+Flask 3.1.2  GHSA-68rp-wp8r-4726, PYSEC-2026-2151
+itsdangerous 2.2.0  нет записей
+Jinja2 3.1.6  нет записей
+MarkupSafe 3.0.4  нет записей
+pip 25.0.1  GHSA-4xh5-x5gv-qwph, GHSA-6vgw-5pg2-w6jp, GHSA-58qw-9mgm-455v, GHSA-jp4c-xjxw-mgf9, PYSEC-2026-196, PYSEC-2026-1795, PYSEC-2026-1796, GHSA-wf93-45jw-7689, PYSEC-2026-2875, PYSEC-2026-2876, PYSEC-2026-3721, GHSA-qwm4-qh6w-59xr
+Werkzeug 3.1.9  нет записей

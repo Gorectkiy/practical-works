@@ -1,4 +1,4 @@
-# Лабораторная работа № 2. SAST
+# Лабораторная работа № 2. SAST (Static Application Security Testing)
 
 ## Цель и задание
 

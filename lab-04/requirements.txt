@@ -1,3 +1,5 @@
 fastapi
 uvicorn
-prometheus-client
+PyJWT
+python-dotenv
+python-multipart
